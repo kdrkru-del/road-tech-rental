@@ -1,5 +1,5 @@
 const SITE_CONFIG = {
-  leadGatewayUrl: "",
+  leadGatewayUrl: "https://functions.yandexcloud.net/d4eu0m7rri5sbhsmhjfv",
   leadEndpoint: "https://formsubmit.co/ajax/rent@zemtrak.ru",
   email: "rent@zemtrak.ru",
   phone: "+7 (925) 757-78-88",
