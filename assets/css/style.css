@@ -6184,3 +6184,32 @@ body .section--callback .form-privacy {
     grid-template-columns: 1fr;
   }
 }
+
+.owners-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.owners-chips li {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid rgba(16, 19, 18, 0.12);
+  font-weight: 600;
+}
+.owners-steps--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.owners-note {
+  margin: 40px 0 60px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .owners-steps--3 {
+    grid-template-columns: 1fr;
+  }
+}
