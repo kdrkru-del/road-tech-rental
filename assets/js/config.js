@@ -41,11 +41,13 @@ const SITE_CONFIG = {
     const catalogActive = path.startsWith("/catalog/") ? " is-active" : "";
     const worksActive = path.startsWith("/services/") ? " is-active" : "";
     const contactsActive = path.startsWith("/contacts/") ? " is-active" : "";
+    const partnersActive = path.startsWith("/partners/") ? " is-active" : "";
 
     nav.innerHTML = `
       <a href="/catalog/" class="nav-link${catalogActive}">Каталог техники</a>
       <a href="/services/" class="nav-link${worksActive}">Для каких работ</a>
       <a href="/contacts/" class="nav-link${contactsActive}">Контакты</a>
+      <a href="/partners/" class="nav-link nav-link--partner${partnersActive}">Владельцам техники</a>
     `;
   }
 

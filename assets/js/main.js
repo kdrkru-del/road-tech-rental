@@ -171,6 +171,7 @@
 
   function goalForService(service) {
     const value = String(service || "").toLowerCase();
+    if (value.includes("владелец техники")) return "partner_lead";
     if (value.includes("фрезерован")) return "frezerovanie_lead";
     if (value.includes("фрез")) return "freza_lead";
     if (value.includes("кохер")) return "koher_lead";
@@ -187,13 +188,25 @@
     const location = String(form.elements.location ? form.elements.location.value : "").trim();
     const message = String(form.elements.message ? form.elements.message.value : "").trim();
 
+    const isPartner = form.hasAttribute("data-partner-form");
+    const field = (n) => String(form.elements[n] ? form.elements[n].value : "").trim();
+    const partnerComment = isPartner
+      ? [
+          "ВЛАДЕЛЕЦ ТЕХНИКИ (партнёр)",
+          field("equipment_type") && "Тип: " + field("equipment_type"),
+          field("model") && "Модель/год: " + field("model"),
+          field("crew") && "Формат: " + field("crew"),
+          field("rate") && "Ставка: " + field("rate")
+        ].filter(Boolean).join("; ")
+      : "";
+
     return {
       name: name || "Не указано",
       phone: phone,
       service: service,
       project: "zemtrak",
       city: location || "Не указан",
-      comment: message || "Запрос расчета стоимости аренды техники",
+      comment: isPartner ? partnerComment : (message || "Запрос расчета стоимости аренды техники"),
       page_url: window.location.href,
       page_title: document.title,
       ...attribution,
@@ -256,7 +269,7 @@
 
       form.reset();
       setPhoneError(form, "");
-      setStatus(form, "Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в течение 10 минут.", "success");
+      setStatus(form, form.hasAttribute("data-partner-form") ? "Спасибо! Заявка отправлена. Менеджер свяжется с вами в течение рабочего дня." : "Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в течение 10 минут.", "success");
       reachGoal("form_submit", { service: payload.service });
 
       const serviceGoal = goalForService(payload.service);
