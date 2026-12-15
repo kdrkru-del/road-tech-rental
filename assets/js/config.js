@@ -1,6 +1,6 @@
 const SITE_CONFIG = {
   leadGatewayUrl: "https://functions.yandexcloud.net/d4eu0m7rri5sbhsmhjfv",
-  leadEndpoint: "https://formsubmit.co/ajax/rent@zemtrak.ru",
+  leadEndpoint: "https://functions.yandexcloud.net/d4eu0m7rri5sbhsmhjfv",
   email: "rent@zemtrak.ru",
   phone: "+7 (925) 757-78-88",
   telegram: "https://t.me/romanspes",
