@@ -271,6 +271,7 @@
       setPhoneError(form, "");
       setStatus(form, form.hasAttribute("data-partner-form") ? "Спасибо! Заявка отправлена. Менеджер свяжется с вами в течение рабочего дня." : "Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в течение 10 минут.", "success");
       reachGoal("form_submit", { service: payload.service });
+      reachGoal("lead_submit", { service: payload.service });
 
       const serviceGoal = goalForService(payload.service);
       if (serviceGoal) reachGoal(serviceGoal, { service: payload.service });

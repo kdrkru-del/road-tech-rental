@@ -107,6 +107,9 @@ const SITE_CONFIG = {
       if (eyebrow) eyebrow.innerHTML = "<span></span> Техника под задачу";
     }
 
+    // Услуги «под ключ»: оставляем заголовок и цену страницы, как в рекламе.
+    if (path.startsWith("/services/montazh-dorozhnyh-ograzhdeniy/") || path.startsWith("/services/dorozhnye-raboty/")) return;
+
     const isWorksIndex = path === "/services/";
 
     if (isWorksIndex) {

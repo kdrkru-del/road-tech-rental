@@ -6213,3 +6213,10 @@ body .section--callback .form-privacy {
     grid-template-columns: 1fr;
   }
 }
+
+.page-intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+.page-intro__request { color: var(--white); font-size: 15px; text-decoration: underline; }
+#zayavka { scroll-margin-top: 90px; }
+@media (max-width: 760px) {
+  .page-intro__actions .button { width: 100%; justify-content: center; }
+}
